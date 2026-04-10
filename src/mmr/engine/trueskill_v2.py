@@ -2,14 +2,12 @@ import math
 
 from mmr.core.interfaces import SkillEvaluationInterface
 from mmr.core.models import PlayerObject, RatingObject, TeamInMatchObject
+from mmr.engine.config import BETA, DRAW_MARGIN
 from mmr.utils.math_helpers import calculate_mean_correction, calculate_variance_correction
 
 
 class TrueSkillV2(SkillEvaluationInterface):
     """Implementation of the TrueSkill V2 skill evaluation algorithm."""
-
-    BETA = 0.03
-    DRAW_MARGIN = 0
 
     def update_ratings(self, teams_in_match: list[TeamInMatchObject]) -> list[PlayerObject]:
         """Update the ratings of the players based on the match results.
@@ -109,7 +107,7 @@ class TrueSkillV2(SkillEvaluationInterface):
             - How much does the standard deviation (sigma) shrink
             - How confident the matchmaker is in the result
         """
-        return math.sqrt(team_i.team_rating.rating_sigma**2 + team_j.team_rating.rating_sigma**2 + (2 * self.BETA**2))
+        return math.sqrt(team_i.team_rating.rating_sigma**2 + team_j.team_rating.rating_sigma**2 + (2 * BETA**2))
 
     def _calculate_team_corrections(
         self, team_i: TeamInMatchObject, team_j: TeamInMatchObject, team_sigma_difference: float
@@ -119,12 +117,12 @@ class TrueSkillV2(SkillEvaluationInterface):
         team_i_mean_correction = calculate_mean_correction(
             difference_mu=team_mu_difference,
             difference_sigma=team_sigma_difference,
-            draw_margin=self.DRAW_MARGIN,
+            draw_margin=DRAW_MARGIN,
         )
         team_i_variance_correction = calculate_variance_correction(
             difference_mu=team_mu_difference,
             difference_sigma=team_sigma_difference,
-            draw_margin=self.DRAW_MARGIN,
+            draw_margin=DRAW_MARGIN,
         )
         return team_i_mean_correction, team_i_variance_correction
 
