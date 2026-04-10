@@ -1,9 +1,13 @@
-from mmr.core.models import PlayerObject, RatingObject, TeamObject
+from abc import abstractmethod
+
+from mmr.core.models import TeamInMatchObject, TeamObject
 
 
 class SkillEvaluationInterface:
-    def evaluate_match_quality(self, teams: list[TeamObject]) -> float:
+    @abstractmethod
+    def calculate_match_quality(self, teams: list[TeamObject]) -> float:
         pass
 
-    def evaluate_new_player_rating(self, player: PlayerObject) -> RatingObject:
+    @abstractmethod
+    def update_ratings(self, teams_in_match: list[TeamInMatchObject]) -> list[TeamObject]:
         pass

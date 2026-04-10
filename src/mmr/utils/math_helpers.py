@@ -1,4 +1,4 @@
-from scipy.stats.norm import norm
+from scipy.stats import norm
 
 
 def calculate_probability_density_function(x: float, mu: float, sigma: float) -> float:
