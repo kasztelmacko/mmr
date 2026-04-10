@@ -1,0 +1,116 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mmr-system"
+version = "0.1.0"
+description = "MMR system"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "polars>=1.0",
+    "pydantic>=2.12.5",
+    "scipy>=1.17.1",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "mypy",
+    "pre-commit",
+    "ruff"
+]
+
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = false
+ignore_missing_imports = true
+
+[tool.ruff]
+line-length = 120
+indent-width = 4
+target-version = "py313"
+exclude = [
+    ".bzr",
+    ".direnv",
+    "eggs",
+    ".git",
+    ".git-rewrite",
+    ".hg",
+    ".ipynb_checkpoints",
+    ".mypy_cache",
+    ".nox",
+    ".pants.d",
+    ".pytest_cache",
+    ".pytype",
+    ".ruff_cache",
+    ".svn",
+    ".tox",
+    ".venv",
+    ".vscode",
+    "__pypackages__",
+    "_build",
+    "buck-out",
+    "build",
+    "dist",
+    "node_modules",
+    "site-packages",
+    "venv"
+
+]
+
+[tool.ruff.lint]
+select = [
+    "E",        # pycodestyle (errors)
+    "F",        # pyflakes
+    "W",        # pycodestyle (warnings)
+    "I",        # isort (import sorting)
+    "UP",       # pyupgrade (modern Python)
+    "B",        # flake8-bugbear (very useful)
+    "C4",       # flake8-comprehensions
+    "SIM",      # simplify code
+    "PIE",      # misc useful lint rules
+    "RET",      # return-related improvements
+    "SLF",      # private member access
+    "RUF",      # Ruff-specific rules
+    "S",        # security (basic bandit-like checks)
+    "T20",      # print statements
+]
+
+ignore = [
+    "E501",     # line-to-long
+    "SIM108",   # if-else-block-instead-of-if-exp
+    "S101",     # assert
+    "ANN003",   # missing-type-kwargs
+    "ANN101",   # missing-type-self
+    "ANN102",   # missing-type-cls
+    "ANN204",   # missing-return-type-special-method
+    "PLR0913",  # to-many-arguments
+    "COM812",   # missing-trailing-comma
+    "ISC001",   # single-line-implicit-str-concat
+    "TD003",    # missing-todo-link
+
+]
+fixable = ["ALL"]
+unfixable = []
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+docstring-code-format = false
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]
+"tests/*" = ["S101", "ANN201"]
+"notebooks/*" = ["ALL"]
