@@ -1,4 +1,5 @@
-from mmr.core.models import TeamObject, PlayerObject, RatingObject
+from mmr.core.models import PlayerObject, RatingObject, TeamObject
+
 
 class SkillEvaluationInterface:
     def evaluate_match_quality(self, teams: list[TeamObject]) -> float:
