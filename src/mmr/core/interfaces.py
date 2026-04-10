@@ -4,6 +4,8 @@ from mmr.core.models import TeamInMatchObject, TeamObject
 
 
 class SkillEvaluationInterface:
+    """Abstract base class for skill evaluation interfaces."""
+
     @abstractmethod
     def calculate_match_quality(self, teams: list[TeamObject]) -> float:
         pass
